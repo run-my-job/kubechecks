@@ -10,7 +10,7 @@ on:
       - 'go.sum'
 jobs:
   ci-golang:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     steps:
       - uses: jlumbroso/free-disk-space@main
         with:
@@ -21,6 +21,6 @@ jobs:
       - uses: djeebus/parse-tool-versions@v2.1
 
       - uses: earthly/actions-setup@v1
-        with: { version: "v${{ env.EARTHLY }}" }
+        with: {version: "v${{ env.EARTHLY }}"}
 
       - run: ./earthly.sh +ci-golang

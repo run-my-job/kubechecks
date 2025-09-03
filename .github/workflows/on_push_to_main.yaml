@@ -1,14 +1,10 @@
-on:
-  push:
-    branches:
-      - main
-
+on: push
 env:
   FS_IMAGE: ghcr.io/${{ github.repository }}
 
 jobs:
   release-docker:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
 
     permissions:
       contents: read
@@ -28,7 +24,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
   release-helm:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
 
     permissions:
       contents: write
@@ -40,7 +36,7 @@ jobs:
       - uses: wistia/parse-tool-versions@v1.0
 
       - uses: earthly/actions-setup@v1
-        with: { version: "v${{ env.EARTHLY_TOOL_VERSION }}" }
+        with: {version: "v${{ env.EARTHLY_TOOL_VERSION }}"}
 
       - name: Build and push the helm charts
         run: |

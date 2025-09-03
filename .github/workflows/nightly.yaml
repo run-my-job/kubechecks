@@ -6,7 +6,7 @@ on:
 
 jobs:
   clean-up:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
 
     permissions:
       issues: write

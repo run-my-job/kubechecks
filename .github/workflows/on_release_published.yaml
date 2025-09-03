@@ -1,13 +1,13 @@
 name: release new version
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
   release:
     types: [published]
 
 jobs:
   release-docker:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
 
     permissions:
       contents: read
